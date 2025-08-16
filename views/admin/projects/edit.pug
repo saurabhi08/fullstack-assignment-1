@@ -1,0 +1,66 @@
+extends ../../layout
+
+block content
+  .card
+    h1(style="margin-bottom: 2rem; color: #667eea;")
+      i.fas.fa-edit
+      |  Edit Design Project
+
+    if errors && errors.length > 0
+      each error in errors
+        .alert.alert-danger
+          i.fas.fa-exclamation-triangle
+          |  #{error.msg}
+
+    form(action=`/admin/projects/${project._id}?_method=PUT` method="POST")
+      .form-group
+        label.form-label(for="title") Project Title *
+        input.form-control#title(type="text" name="title" value=project.title required)
+        small(style="color: #6c757d;") Maximum 100 characters
+
+      .form-group
+        label.form-label(for="description") Project Description *
+        textarea.form-control#description(name="description" rows="4" required) #{project.description}
+        small(style="color: #6c757d;") Maximum 500 characters - Describe your design process, client, or concept
+
+      .form-group
+        label.form-label(for="technologies") Design Tools *
+        input.form-control#technologies(type="text" name="technologies" value=project.technologies ? project.technologies.join(', ') : "" required)
+        small(style="color: #6c757d;") Separate multiple tools with commas (e.g., Adobe Photoshop, Illustrator, Figma)
+
+      .form-group
+        label.form-label(for="imageUrl") Project Image URL *
+        input.form-control#imageUrl(type="url" name="imageUrl" value=project.imageUrl required)
+        small(style="color: #6c757d;") Enter a valid image URL of your design work
+
+      .form-group
+        label.form-label(for="liveUrl") Project Link
+        input.form-control#liveUrl(type="url" name="liveUrl" value=project.liveUrl || "")
+        small(style="color: #6c757d;") Optional - URL to Behance, Dribbble, or client website
+
+      .form-group
+        label.form-label(for="githubUrl") Case Study Link
+        input.form-control#githubUrl(type="url" name="githubUrl" value=project.githubUrl || "")
+        small(style="color: #6c757d;") Optional - URL to detailed case study or process documentation
+
+      .form-group
+        label.form-label(style="display: flex; align-items: center; gap: 0.5rem;")
+          input(type="checkbox" name="featured" value="true" checked=project.featured)
+          |  Featured Project
+        small(style="color: #6c757d;") Featured projects will be highlighted on your portfolio
+
+      .actions
+        button.btn.btn-primary(type="submit")
+          i.fas.fa-save
+          |  Update Design Project
+        a.btn.btn-secondary(href="/admin/projects")
+          i.fas.fa-arrow-left
+          |  Back to Projects
+
+  script.
+    // Convert comma-separated technologies to array
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const technologiesInput = document.getElementById('technologies');
+      const technologies = technologiesInput.value.split(',').map(tech => tech.trim()).filter(tech => tech);
+      technologiesInput.value = JSON.stringify(technologies);
+    }); 

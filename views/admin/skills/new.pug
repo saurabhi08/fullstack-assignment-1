@@ -1,0 +1,69 @@
+extends ../../layout
+
+block content
+  .card
+    h1(style="margin-bottom: 2rem; color: #667eea;")
+      i.fas.fa-plus
+      |  Add New Design Skill
+
+    if errors && errors.length > 0
+      each error in errors
+        .alert.alert-danger
+          i.fas.fa-exclamation-triangle
+          |  #{error.msg}
+
+    form(action="/admin/skills" method="POST")
+      .form-group
+        label.form-label(for="name") Skill Name *
+        input.form-control#name(type="text" name="name" value=skill ? skill.name : "" required)
+        small(style="color: #6c757d;") Maximum 50 characters (e.g., Adobe Photoshop, Typography, UI/UX Design)
+
+      .form-group
+        label.form-label(for="category") Category *
+        select.form-control#category(name="category" required)
+          option(value="" selected=!skill || !skill.category) Select a category
+          option(value="Software" selected=skill && skill.category === 'Software') Software
+          option(value="Design" selected=skill && skill.category === 'Design') Design
+          option(value="Illustration" selected=skill && skill.category === 'Illustration') Illustration
+          option(value="Typography" selected=skill && skill.category === 'Typography') Typography
+          option(value="Branding" selected=skill && skill.category === 'Branding') Branding
+          option(value="Other" selected=skill && skill.category === 'Other') Other
+
+      .form-group
+        label.form-label(for="proficiency") Proficiency Level *
+        select.form-control#proficiency(name="proficiency" required)
+          option(value="" selected=!skill || !skill.proficiency) Select proficiency level
+          option(value="1" selected=skill && skill.proficiency === 1) 1 - Beginner
+          option(value="2" selected=skill && skill.proficiency === 2) 2 - Basic
+          option(value="3" selected=skill && skill.proficiency === 3) 3 - Elementary
+          option(value="4" selected=skill && skill.proficiency === 4) 4 - Intermediate
+          option(value="5" selected=skill && skill.proficiency === 5) 5 - Average
+          option(value="6" selected=skill && skill.proficiency === 6) 6 - Above Average
+          option(value="7" selected=skill && skill.proficiency === 7) 7 - Good
+          option(value="8" selected=skill && skill.proficiency === 8) 8 - Very Good
+          option(value="9" selected=skill && skill.proficiency === 9) 9 - Excellent
+          option(value="10" selected=skill && skill.proficiency === 10) 10 - Expert
+
+      .form-group
+        label.form-label(for="description") Description
+        textarea.form-control#description(name="description" rows="3") #{skill ? skill.description : ""}
+        small(style="color: #6c757d;") Optional - Brief description of your experience with this skill
+
+      .form-group
+        label.form-label(for="icon") Icon Class
+        input.form-control#icon(type="text" name="icon" value=skill ? skill.icon : "" placeholder="e.g., fab fa-adobe, fas fa-paint-brush")
+        small(style="color: #6c757d;") Optional - FontAwesome icon class (e.g., fab fa-adobe, fas fa-paint-brush, fas fa-palette)
+
+      .form-group
+        label.form-label(style="display: flex; align-items: center; gap: 0.5rem;")
+          input(type="checkbox" name="featured" value="true" checked=skill && skill.featured)
+          |  Featured Skill
+        small(style="color: #6c757d;") Featured skills will be highlighted on your portfolio
+
+      .actions
+        button.btn.btn-primary(type="submit")
+          i.fas.fa-save
+          |  Create Design Skill
+        a.btn.btn-secondary(href="/admin/skills")
+          i.fas.fa-arrow-left
+          |  Back to Skills 

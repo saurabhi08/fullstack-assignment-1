@@ -1,0 +1,48 @@
+extends ../../layout
+
+block content
+  .card
+    .actions(style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;")
+      h1(style="margin: 0; color: #667eea; font-size: 2rem;")
+        i.fas.fa-tools
+        |  Skills
+      button.btn.btn-success(type="button" onclick="window.location='/admin/skills/new'")
+        i.fas.fa-plus
+        |  Add
+
+    if skills.length > 0
+      table.table
+        thead
+          tr
+            th(style="padding: 1rem;") Name
+            th(style="padding: 1rem;") Category
+            th(style="padding: 1rem;") ★
+            th(style="padding: 1rem;") Date
+            th(style="padding: 1rem;") Actions
+        tbody
+          each skill in skills
+            tr(style="vertical-align: middle;")
+              td(style="padding: 1rem;")
+                strong #{skill.name}
+              td(style="padding: 1rem;")
+                span.badge.badge-primary #{skill.category}
+              td(style="padding: 1rem; text-align: center;")
+                if skill.featured
+                  i.fas.fa-star(style="color: #ffc107;")
+                else
+                  i.far.fa-star(style="color: #ccc;")
+              td(style="padding: 1rem;") #{new Date(skill.createdAt).toLocaleDateString()}
+              td(style="padding: 1rem;")
+                .actions(style="display: flex; gap: 0.5rem;")
+                  button.btn.btn-sm.btn-primary(type="button" onclick=`window.location='/admin/skills/${skill._id}/edit'` title="Edit" style="padding: 0.4rem 0.9rem;")
+                    i.fas.fa-edit
+                  button.btn.btn-sm.btn-danger(type="button" onclick=`confirmDelete('/admin/skills/${skill._id}', '${skill.name}')` title="Delete" style="padding: 0.4rem 0.9rem;")
+                    i.fas.fa-trash
+    else
+      .card(style="text-align: center; padding: 3rem;")
+        i.fas.fa-tools(style="font-size: 4rem; color: #6c757d; margin-bottom: 1rem;")
+        h3(style="color: #6c757d; margin-bottom: 1rem;") No Design Skills Yet
+        p(style="color: #6c757d; margin-bottom: 2rem;") Start building your design skills portfolio by adding your technical skills and expertise.
+        a.btn.btn-success(href="/admin/skills/new")
+          i.fas.fa-plus
+          |  Add Your First Design Skill 

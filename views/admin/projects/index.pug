@@ -1,0 +1,83 @@
+extends ../../layout
+
+block content
+  .card
+    .actions(style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;")
+      h1(style="margin: 0; color: #667eea; font-size: 2rem;")
+        i.fas.fa-images
+        |  Projects
+      button.btn.btn-success(type="button" onclick="window.location='/admin/projects/new'")
+        i.fas.fa-plus
+        |  Add
+
+    if projects.length > 0
+      table.table
+        thead
+          tr
+            th(style="padding: 1rem;") Title
+            th(style="padding: 1rem;") Tools
+            th(style="padding: 1rem;") Image
+            th(style="padding: 1rem;") ★
+            th(style="padding: 1rem;") Date
+            th(style="padding: 1rem;") Actions
+        tbody
+          each project in projects
+            tr(style="vertical-align: middle;")
+              td(style="padding: 1rem;")
+                strong
+                  if project.title.match(/email/i)
+                    i.fas.fa-envelope(style="margin-right: 0.5rem; color: #17a2b8;")
+                  else if project.title.match(/presentation|deck/i)
+                    i.fas.fa-chalkboard(style="margin-right: 0.5rem; color: #6f42c1;")
+                  else if project.title.match(/poster/i)
+                    i.fas.fa-image(style="margin-right: 0.5rem; color: #dc3545;")
+                  else if project.title.match(/portrait/i)
+                    i.fas.fa-user(style="margin-right: 0.5rem; color: #ffc107;")
+                  else if project.title.match(/caricature/i)
+                    i.fas.fa-smile(style="margin-right: 0.5rem; color: #17a2b8;")
+                  else if project.title.match(/invitation/i)
+                    i.fas.fa-ticket-alt(style="margin-right: 0.5rem; color: #28a745;")
+                  else if project.title.match(/ux/i)
+                    i.fas.fa-sitemap(style="margin-right: 0.5rem; color: #007bff;")
+                  else if project.title.match(/brochure/i)
+                    i.fas.fa-book-open(style="margin-right: 0.5rem; color: #764ba2;")
+                  else if project.title.match(/digital art/i)
+                    i.fas.fa-paint-brush(style="margin-right: 0.5rem; color: #fd7e14;")
+                  else
+                    i.fas.fa-palette(style="margin-right: 0.5rem; color: #495057;")
+                  | #{project.title}
+              td(style="padding: 1rem;")
+                .technologies(style="display: flex; flex-wrap: wrap; gap: 0.25rem;")
+                  each tech in project.technologies
+                    span.technology-tag(style="background: #e9ecef; color: #495057; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.85rem; margin-bottom: 0.25rem;") #{tech}
+              td(style="padding: 1rem; display: flex; align-items: center;")
+                if project.imageUrl
+                  img(src=project.imageUrl alt=project.title style="width: 40px; height: 28px; object-fit: cover; border-radius: 4px; margin-right: 0.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);")
+                else
+                  span(style="color: #ccc; margin-right: 0.5rem;") No image
+                | #{project.title}
+              td(style="padding: 1rem; text-align: center;")
+                if project.featured
+                  i.fas.fa-star(style="color: #ffc107;")
+                else
+                  i.far.fa-star(style="color: #ccc;")
+              td(style="padding: 1rem;") #{new Date(project.createdAt).toLocaleDateString()}
+              td(style="padding: 1rem;")
+                .actions(style="display: flex; gap: 0.5rem;")
+                  button.btn.btn-sm.btn-primary(type="button" onclick=`window.location='/admin/projects/${project._id}/edit'` title="Edit" style="padding: 0.4rem 0.9rem;")
+                    i.fas.fa-edit
+                  button.btn.btn-sm.btn-info(type="button" onclick=`window.location='/admin/projects/${project._id}/gallery'` title="View Gallery" style="padding: 0.4rem 0.9rem;")
+                    i.fas.fa-images
+                  button.btn.btn-sm.btn-danger(type="button" onclick=`confirmDelete('/admin/projects/${project._id}', '${project.title}')` title="Delete" style="padding: 0.4rem 0.9rem;")
+                    i.fas.fa-trash
+                  if project.liveUrl
+                    button.btn.btn-sm.btn-secondary(type="button" onclick=`window.open('${project.liveUrl}', '_blank')` title="View" style="padding: 0.4rem 0.9rem;")
+                      i.fas.fa-external-link-alt
+    else
+      .card(style="text-align: center; padding: 3rem;")
+        i.fas.fa-images(style="font-size: 4rem; color: #6c757d; margin-bottom: 1rem;")
+        h3(style="color: #6c757d; margin-bottom: 1rem;") No Design Projects Yet
+        p(style="color: #6c757d; margin-bottom: 2rem;") Get started by creating your first design project to showcase your work.
+        a.btn.btn-success(href="/admin/projects/new")
+          i.fas.fa-plus
+          |  Create Your First Design Project 

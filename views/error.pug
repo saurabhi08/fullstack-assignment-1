@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  .card(style="text-align: center; padding: 3rem;")
+    i.fas.fa-exclamation-triangle(style="font-size: 4rem; color: #dc3545; margin-bottom: 1rem;")
+    h1(style="color: #dc3545; margin-bottom: 1rem;") #{title}
+    p(style="color: #6c757d; margin-bottom: 2rem; font-size: 1.1rem;") #{message}
+    
+    if error && error.stack && process.env.NODE_ENV === 'development'
+      .alert.alert-danger(style="text-align: left; margin-top: 2rem;")
+        h4(style="margin-bottom: 1rem;") Stack Trace:
+        pre(style="background: #f8f9fa; padding: 1rem; border-radius: 5px; overflow-x: auto; font-size: 0.9rem;") #{error.stack}
+    
+    .actions(style="justify-content: center; margin-top: 2rem;")
+      a.btn.btn-primary(href="/admin")
+        i.fas.fa-home
+        |  Go to Dashboard
+      a.btn.btn-secondary(href="javascript:history.back()")
+        i.fas.fa-arrow-left
+        |  Go Back 

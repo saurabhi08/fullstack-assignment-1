@@ -1,0 +1,79 @@
+extends ../layout
+
+block content
+  .container.mt-4
+    .row
+      .col-12
+        .d-flex.justify-content-between.align-items-center.mb-4
+          h1 #{project.title} - Gallery
+          a.btn.btn-secondary(href="/admin/projects") ← Back to Projects
+        
+        .card.mb-4
+          .card-body
+            h5.card-title Project Details
+            p.card-text #{project.description}
+            .mb-2
+              strong Technologies: 
+              span.badge.badge-primary.me-1 #{project.technologies.join(', ')}
+            if project.liveUrl
+              a.btn.btn-sm.btn-outline-primary.me-2(href=project.liveUrl target="_blank") View Project Folder
+            if project.githubUrl
+              a.btn.btn-sm.btn-outline-secondary(href=project.githubUrl target="_blank") View on GitHub
+
+    .row
+      .col-12
+        h3.mb-4 Project Images
+        if project.images && project.images.length > 0
+          .row
+            each image in project.images
+              .col-md-4.col-lg-3.mb-4
+                .card.h-100
+                  img.card-img-top(
+                    src=`/images/projects/${project.imageFolder}/${image}` 
+                    alt=image
+                    style="height: 200px; object-fit: cover;"
+                    onerror="this.src='https://via.placeholder.com/300x200/cccccc/666666?text=Image+Not+Found'"
+                  )
+                  .card-body
+                    p.card-text.text-muted #{image}
+                    a.btn.btn-sm.btn-primary(
+                      href=`/images/projects/${project.imageFolder}/${image}` 
+                      target="_blank"
+                    ) View Full Size
+        else
+          .alert.alert-info
+            p No images found for this project.
+            p 
+              strong Image Folder: 
+              code /images/projects/#{project.imageFolder}/
+            p Add images to this folder to see them displayed here.
+
+    .row.mt-4
+      .col-12
+        .card
+          .card-header
+            h5.mb-0 Upload New Images
+          .card-body
+            p.text-muted
+              | To add new images to this project:
+              ol
+                li Navigate to the folder: 
+                  code public/images/projects/#{project.imageFolder}/
+                li Upload your image files to that folder
+                li Refresh this page to see the new images
+            .alert.alert-warning
+              strong Note: 
+              | Currently, you need to manually add images to the folder. The filenames should match those listed in the project's images array in the database.
+
+block scripts
+  script.
+    // Add click handlers for image preview
+    document.addEventListener('DOMContentLoaded', function() {
+      const images = document.querySelectorAll('.card-img-top');
+      images.forEach(img => {
+        img.addEventListener('click', function() {
+          window.open(this.src, '_blank');
+        });
+        img.style.cursor = 'pointer';
+      });
+    }); 

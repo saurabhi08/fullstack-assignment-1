@@ -1,0 +1,101 @@
+extends ../layout
+
+block content
+  h1(style="margin-bottom: 2rem; color: #333; text-align: center; font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1);")
+    i.fas.fa-palette
+    |  Graphic Design Portfolio Admin
+
+  .stats-grid(style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem;")
+    .stat-card(style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);")
+      .stat-number(style="font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem;") #{projectCount}
+      .stat-label(style="font-size: 1.1rem; opacity: 0.9;")
+        i.fas.fa-images
+        |  Design Projects
+      a.btn.btn-primary(href="/admin/projects" style="margin-top: 1rem; display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);")
+        i.fas.fa-eye
+        |  View All
+
+    .stat-card(style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);")
+      .stat-number(style="font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem;") #{skillCount}
+      .stat-label(style="font-size: 1.1rem; opacity: 0.9;")
+        i.fas.fa-tools
+        |  Design Skills
+      a.btn.btn-primary(href="/admin/skills" style="margin-top: 1rem; display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);")
+        i.fas.fa-eye
+        |  View All
+
+    .stat-card(style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);")
+      .stat-number(style="font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem;") 2
+      .stat-label(style="font-size: 1.1rem; opacity: 0.9;")
+        i.fas.fa-database
+        |  Collections
+      a.btn.btn-primary(href="/api" target="_blank" style="margin-top: 1rem; display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);")
+        i.fas.fa-external-link-alt
+        |  API Docs
+
+  .recent-grid(style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;")
+    .card(style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);")
+      h2(style="margin-bottom: 1.5rem; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;")
+        i.fas.fa-clock
+        |  Recent Design Projects
+      
+      if recentProjects.length > 0
+        each project in recentProjects
+          .recent-item(style="border: 1px solid #eee; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #f8f9fa;")
+            .recent-title(style="font-weight: bold; color: #333; margin-bottom: 0.5rem;") #{project.title}
+            .recent-meta(style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;")
+              i.fas.fa-calendar
+              |  #{new Date(project.createdAt).toLocaleDateString()}
+              if project.technologies && project.technologies.length > 0
+                br
+                i.fas.fa-tools
+                |  #{project.technologies.join(', ')}
+            .actions(style="margin-top: 0.5rem;")
+              a.btn.btn-sm.btn-primary(href=`/admin/projects/${project._id}/edit`)
+                i.fas.fa-edit
+                |  Edit
+      else
+        p(style="color: #6c757d; text-align: center; padding: 2rem;") No design projects yet. 
+          a(href="/admin/projects/new" style="color: #667eea;") Create your first project!
+
+    .card(style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);")
+      h2(style="margin-bottom: 1.5rem; color: #f093fb; border-bottom: 2px solid #f093fb; padding-bottom: 0.5rem;")
+        i.fas.fa-star
+        |  Recent Design Skills
+      
+      if recentSkills.length > 0
+        each skill in recentSkills
+          .recent-item(style="border: 1px solid #eee; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #f8f9fa;")
+            .recent-title(style="font-weight: bold; color: #333; margin-bottom: 0.5rem;") #{skill.name}
+            .recent-meta(style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;")
+              i.fas.fa-layer-group
+              |  #{skill.category}
+              br
+              i.fas.fa-chart-line
+              |  Proficiency: #{skill.proficiency}/10
+            .actions(style="margin-top: 0.5rem;")
+              a.btn.btn-sm.btn-primary(href=`/admin/skills/${skill._id}/edit`)
+                i.fas.fa-edit
+                |  Edit
+      else
+        p(style="color: #6c757d; text-align: center; padding: 2rem;") No design skills yet. 
+          a(href="/admin/skills/new" style="color: #f093fb;") Add your first skill!
+
+  .card(style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);")
+    h2(style="margin-bottom: 1.5rem; color: #4facfe; border-bottom: 2px solid #4facfe; padding-bottom: 0.5rem;")
+      i.fas.fa-rocket
+      |  Quick Actions
+    
+    .actions(style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;")
+      a.btn.btn-success(href="/admin/projects/new")
+        i.fas.fa-plus
+        |  Add New Design Project
+      a.btn.btn-success(href="/admin/skills/new")
+        i.fas.fa-plus
+        |  Add New Design Skill
+      a.btn.btn-secondary(href="/api" target="_blank")
+        i.fas.fa-database
+        |  View API
+      a.btn.btn-secondary(href="/api/dashboard" target="_blank")
+        i.fas.fa-chart-bar
+        |  API Dashboard Data 
